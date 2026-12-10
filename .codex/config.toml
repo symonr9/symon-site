@@ -1,0 +1,29 @@
+default_permissions = "portfolio-edit"
+
+[permissions.portfolio-edit]
+extends = ":workspace"
+description = "Portfolio workspace with protected credentials and agent guardrails"
+
+[permissions.portfolio-edit.filesystem]
+glob_scan_max_depth = 6
+
+[permissions.portfolio-edit.filesystem.":workspace_roots"]
+"." = "write"
+".env*" = "deny"
+"**/.env*" = "deny"
+".git" = "read"
+".codex" = "read"
+".claude" = "read"
+".agents" = "read"
+"tooling" = "read"
+
+[permissions.portfolio-review]
+extends = ":read-only"
+description = "Read-only portfolio review with protected environment files"
+
+[permissions.portfolio-review.filesystem]
+glob_scan_max_depth = 6
+
+[permissions.portfolio-review.filesystem.":workspace_roots"]
+".env*" = "deny"
+"**/.env*" = "deny"

@@ -9,9 +9,18 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
-    "lint": "eslint .",
+    "lint": "eslint . && node tooling/check.mjs design",
     "typecheck": "next typegen && tsc --noEmit",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "check:routes": "node tooling/check.mjs routes",
+    "test:infra": "node --test tests/infrastructure/*.test.mjs",
+    "test:browser": "playwright test",
+    "test": "npm run test:infra && npm run test:browser",
+    "verify": "npm run lint && npm run typecheck && npm run check:routes && npm test",
+    "ship-check": "npm run verify",
+    "guidance": "node tooling/guidance.mjs",
+    "agent:audit": "node tooling/review-agent.mjs audit",
+    "agent:copy": "node tooling/review-agent.mjs copy"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",
