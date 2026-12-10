@@ -22,14 +22,14 @@ export default function HomePage() {
           </h1>
           <p>I&apos;m a senior software engineer with 7+ years of experience of enjoying building software.</p>
           <Link className="text-link" href="/work">
-            Explore my work <span aria-hidden="true">↓</span>
+            Explore my work <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
 
       <section className="home-work" aria-labelledby="selected-work">
         <h2 className="section-label" id="selected-work">
-          Selected work
+          Flagship project
         </h2>
         <KwentoFeature headingLevel={3} />
       </section>

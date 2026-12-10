@@ -5,7 +5,7 @@ import { SiteShell } from "../ui/site-shell";
 
 export function generateMetadata(): Metadata {
   const title = "Selected work";
-  const description = "Personal projects by Symon Ramos, starting with Kwento Time.";
+  const description = "Explore Kwento Time, Symon Ramos’s conversation notebook, and the design behind its shared notes.";
   return { title, description, openGraph: { title, description, type: "website" } };
 }
 
@@ -13,7 +13,7 @@ export default function WorkPage() {
   return (
     <SiteShell current="/work">
       <PageIntro title="Selected work">
-        <p>Personal projects, starting with Kwento Time.</p>
+        <p>Personal projects I’ve taken from an idea to a working product.</p>
       </PageIntro>
       <KwentoFeature headingLevel={2} />
     </SiteShell>
