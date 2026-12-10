@@ -21,6 +21,8 @@ Plan the blog authoring workflow for the first release. The first article appear
 
 See the [approved build plan](build-proposal.md) for the phased engineering rollout and its verification checks.
 
+Phase 2 focuses on Home → Selected Work → Kwento Time. The case study shows who built the app, why a note belongs with the conversation and its participants, and how an edit appears on a second notecard. Three labeled illustrations stand in for app captures during review.
+
 | Stage | Work | Ready to move on when |
 | --- | --- | --- |
 | 0. Research and planning | Benchmark portfolios, map the site, outline design and stack choices, and capture the security plan | Recommendations and open questions are recorded in this folder |
