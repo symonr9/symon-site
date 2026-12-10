@@ -8,14 +8,14 @@ Create a Next.js portfolio and blog with a curated selection of personal project
 
 ## Current direction
 
-- The build plan was approved on December 10, 2026. Work locally through the first implementation review after Symon asks to start.
+- The build plan was approved on December 10, 2026. Phase 1 is the local Next.js skeleton and agent-workflow verification. Work locally through the first implementation review.
 - Plan for the Next.js App Router, React Server Components by default, strict TypeScript, and Tailwind CSS. Motion for React, the exact content model, and a mostly static site are proposals. The eventual host is open.
 - Combine the Studio index styling with the editorial layout. Put a Polaroid-style portrait to the left of the upright “Hi, I’m Symon” greeting and let the introduction wrap alongside it. Support phone, tablet, and desktop layouts. Keep Blog in the navigation and place a writing preview after the flagship project, [Kwento Time](https://kwentotime.netlify.app/), once a post is published. The longer bio, supporting projects, photos, and résumé still need the owner's input.
 - **Hero subtitle:** “I'm a senior software engineer with 7+ years of experience of enjoying building software.”
 - Symon created Kwento Time solo, including research, design, implementation, and product decisions. The next design pass focuses on Conversation Threads and shared notes.
 - Experience leads with Symon’s CyberLock role. Dynamic Audit Events appears as a featured highlight within that entry.
 - Symon writes and approves all blog posts in local Markdown. The site will provide a workflow for drafts, local preview, checks, and publication. Revisit Contentful if browser editing becomes useful.
-- Only coding agent environments that enforce the repository guardrails may edit the project. Qualify Codex and Claude Code in the first rollout. Evaluate local-model runners later against the same checks.
+- Codex is the only editing agent in the first rollout. Keep the shared context files for portability. Revisit native Claude Code and other runners later, and evaluate them against the same guardrails before granting write access.
 
 ## Notes and decisions
 

@@ -57,5 +57,5 @@ See the [approved build plan](build-proposal.md) for the phased engineering roll
 | Pure white background, light-blue accents, and Studio index styling in the editorial layout | Requested. The current mockup uses a left portrait beside “Hi, I’m Symon” and tests a new type pairing. |
 | Portrait-only animation | Proposed. Start with a small transform and revisit Motion for React if the site needs coordinated animation. |
 | Local Markdown for blog posts | Chosen. Symon writes in his own editor. Revisit Contentful if browser editing becomes useful. |
-| Agent write access | Qualify Codex and Claude Code first. Each must enforce the shared guardrails before it can edit. |
+| Agent write access | Qualify Codex for Phase 1. Keep the shared context files and defer other editing agents until their guardrails can be verified. |
 | Host, domain, analytics, public contact details, and assets | Open |
