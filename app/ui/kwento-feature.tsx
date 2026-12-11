@@ -16,6 +16,8 @@ export function KwentoFeature({ headingLevel }: { headingLevel: 2 | 3 }) {
             src={benjamin}
             sizes="(max-width: 37rem) 30vw, 145px"
             alt="Conversation Threads on Benjamin’s notecard"
+            loading="eager"
+            fetchPriority="high"
           />
           <Image
             className="project-screen project-screen-right"

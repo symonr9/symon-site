@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
-const developmentFiles = ["./content/drafts/**/*", "./tests/fixtures/**/*", "./app/assets/resume-download-sample.pdf"];
+const developmentFiles = [
+  "./content/drafts/**/*",
+  "./content/case-studies/drafts/**/*",
+  "./tests/fixtures/**/*",
+  "./app/assets/resume-download-sample.pdf",
+];
 
 const config: NextConfig = {
   distDir: process.env.PORTFOLIO_TEST_BUILD === "1" ? ".next/portfolio-tests" : ".next",

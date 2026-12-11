@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.19.0"
   },
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
@@ -15,11 +15,13 @@
     "check:routes": "node tooling/check.mjs routes",
     "check:content": "node tooling/blog.mjs check",
     "new-post": "node tooling/blog.mjs new",
+    "new-case-study": "node tooling/case-study.mjs",
     "test:infra": "node --test tests/infrastructure/*.test.mjs",
     "test:browser": "playwright test",
+    "test:lighthouse": "node tooling/lighthouse.mjs",
     "test": "npm run test:infra && npm run test:browser",
     "verify": "npm run lint && npm run typecheck && npm run check:routes && npm run check:content && npm test",
-    "ship-check": "npm run verify",
+    "ship-check": "node tooling/ship-check.mjs",
     "guidance": "node tooling/guidance.mjs",
     "agent:audit": "node tooling/review-agent.mjs audit",
     "agent:copy": "node tooling/review-agent.mjs copy"
@@ -38,6 +40,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
+    "@lhci/cli": "0.17.0",
     "@next/eslint-plugin-next": "16.5.1",
     "@playwright/test": "1.66.0",
     "@tailwindcss/postcss": "4.3.5",

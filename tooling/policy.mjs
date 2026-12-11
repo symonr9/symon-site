@@ -5,7 +5,7 @@ const protectedDirectories = new Set([".git", ".codex", ".claude", ".agents", "t
 const shellTools = new Set(["bash", "powershell", "exec_command"]);
 const fileWriters = new Set(["write", "edit", "multiedit", "notebookedit", "apply_patch"]);
 const fileReaders = new Set(["read", "grep", "glob"]);
-const sharedScripts = new Set(["dev", "build", "start", "lint", "typecheck", "check:routes", "check:content", "new-post", "test:infra", "test:browser", "test", "verify", "ship-check", "guidance"]);
+const sharedScripts = new Set(["dev", "build", "start", "lint", "typecheck", "check:routes", "check:content", "new-post", "new-case-study", "test:infra", "test:browser", "test:lighthouse", "test", "verify", "ship-check", "guidance"]);
 const gitReads = new Set(["status", "diff", "log", "show", "rev-parse", "ls-files", "check-ignore"]);
 const readers = new Set(["cat", "dir", "ls", "pwd", "rg", "get-location", "get-content", "get-item", "get-childitem", "select-string"]);
 const environmentFile = /(?:^|[/\\\s"'=])\.env[^/\\\s"']*/i;

@@ -20,8 +20,11 @@ const interfaceFont = localFont({
 export const metadata: Metadata = {
   title: { default: "Symon Ramos", template: "%s · Symon Ramos" },
   description: "Selected work, writing, and software engineering experience from Symon Ramos.",
-  // Review domain, final assets, and indexing together at the public release gate.
-  robots: { index: false, follow: true },
+  // The loopback Lighthouse build exercises release indexing; normal previews stay private.
+  robots: {
+    index: process.env.PORTFOLIO_TEST_BUILD === "1" && process.env.PORTFOLIO_LIGHTHOUSE === "1",
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
