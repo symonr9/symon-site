@@ -7,16 +7,18 @@
   },
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
-    "build": "next build",
+    "build": "npm run check:content && next build",
     "start": "next start --hostname 127.0.0.1",
     "lint": "eslint . && node tooling/check.mjs design",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "check:routes": "node tooling/check.mjs routes",
+    "check:content": "node tooling/blog.mjs check",
+    "new-post": "node tooling/blog.mjs new",
     "test:infra": "node --test tests/infrastructure/*.test.mjs",
     "test:browser": "playwright test",
     "test": "npm run test:infra && npm run test:browser",
-    "verify": "npm run lint && npm run typecheck && npm run check:routes && npm test",
+    "verify": "npm run lint && npm run typecheck && npm run check:routes && npm run check:content && npm test",
     "ship-check": "npm run verify",
     "guidance": "node tooling/guidance.mjs",
     "agent:audit": "node tooling/review-agent.mjs audit",
@@ -25,9 +27,13 @@
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",
     "@fontsource-variable/eb-garamond": "5.3.1",
+    "image-size": "2.3.0",
+    "mdast-util-from-markdown": "2.1.0",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "yaml": "2.9.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

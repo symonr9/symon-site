@@ -16,6 +16,10 @@
 /playwright-report/
 /playwright/.cache/
 
+# local writing and its images
+/content/drafts/*
+!/content/drafts/CLAUDE.md
+
 # next.js
 /.next/
 /out/

@@ -52,7 +52,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   if ((await params).slug !== kwentoTime.slug) notFound();
 
   return (
-    <SiteShell current="/work" workDetail>
+    <SiteShell current="/work" sectionDetail>
       <article className="case-study" aria-labelledby="kwento-heading">
         <header className="case-header">
           <Link className="text-link" href="/work">

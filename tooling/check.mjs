@@ -96,7 +96,9 @@ export function checkRoutes(root) {
   const app = join(root, "app");
   const files = walk(app).filter((file) => componentFile.test(file));
   const pages = files.filter((file) => /[/\\]page\.[jt]sx?$/.test(file));
-  const routes = pages.map((file) => routeExpression(file, app));
+  const routes = files
+    .filter((file) => /[/\\](?:page|route)\.[jt]sx?$/.test(file))
+    .map((file) => routeExpression(file, app));
   for (const path of files) {
     const file = readComponent(path);
     if (pages.includes(path) && !exportsMetadata(file)) {

@@ -7,6 +7,7 @@ const pages = [
   { path: "/projects/kwento-time", heading: "Kwento Time", title: "Kwento Time" },
   { path: "/experience", heading: "Experience", title: "Experience" },
   { path: "/blog", heading: "Blog", title: "Blog" },
+  { path: "/blog/sample-post", heading: "Published test fixture", title: "Published test fixture" },
 ];
 
 test("home leads to the live Kwento Time case-study flow", async ({ page }) => {
@@ -62,17 +63,13 @@ test("home leads to the live Kwento Time case-study flow", async ({ page }) => {
   expect(browserErrors).toEqual([]);
 });
 
-test("experience, unpublished blog, and missing project have honest navigation states", async ({ page }) => {
+test("experience and missing project have honest navigation states", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Résumé" }).click();
   await expect(page).toHaveURL(/\/experience#resume$/);
   await expect(page.getByRole("heading", { name: "Résumé" })).toBeVisible();
   await expect(page.getByText("The public résumé download is coming soon.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Dynamic Audit Events" })).toBeVisible();
-  await page.getByRole("link", { name: "Blog", exact: true }).click();
-  await expect(page.getByText("No posts yet.")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Blog", exact: true })).toHaveAttribute("aria-current", "page");
-
   const missing = await page.goto("/projects/does-not-exist");
   expect(missing?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
