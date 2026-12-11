@@ -25,6 +25,8 @@ Phase 2 focuses on Home → Selected Work → Kwento Time. The case study shows 
 
 Phase 3 adds development-only résumé download testing and a local writing workflow to the same review branch as Phase 2. Approved Markdown moves from the private draft collection to the published collection. The public résumé and first authored post are pending Symon’s approval.
 
+Phase 4 adds a local case-study scaffold and one ship check for local and GitHub PR verification. The Lighthouse gate requires 95 in Performance, Accessibility, and SEO on each of three mobile runs per audited route.
+
 | Stage | Work | Ready to move on when |
 | --- | --- | --- |
 | 0. Research and planning | Benchmark portfolios, map the site, outline design and stack choices, and capture the security plan | Recommendations and open questions are recorded in this folder |

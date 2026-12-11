@@ -20,6 +20,8 @@ Run `npm ci --ignore-scripts`, `npx playwright install chromium`, and `npm run v
 - `npm run test:infra` exercises the registered command strings and hook payloads, reads the role manifests, and launches real formatter and handoff subprocesses against disposable fixtures.
 - `npm run test:browser` starts the local production build. It checks core navigation, metadata, internal links and anchors, viewport containment, absent content states, 404 recovery, images, reduced motion, keyboard access without scripts, and automated WCAG checks.
 - `npm run guidance -- search "responsive layout"` runs the pinned Chrome package after installation. The site build keeps fonts and previews local.
+- `npm run new-case-study -- "Project title"` creates an empty local Markdown draft. Run it with `-- --check project-title` to validate the fields and image before implementing a public page.
+- `npm run ship-check` reports affected routes, runs the existing verification suite, and enforces the Lighthouse gate. The PR workflow uses the same command and attaches the audit reports. Codex skills `$portfolio-new-case-study` and `$portfolio-ship-check` call the shared commands.
 
 ## Qualify a native editing environment
 

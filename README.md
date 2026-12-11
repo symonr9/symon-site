@@ -4,7 +4,7 @@ Symon Ramos is a personal portfolio and blog with selected projects, work experi
 
 ## Run locally
 
-Use Node.js 22.13 or newer with npm.
+Use Node.js 22.19 or newer with npm. The PR workflow uses Node.js 24.
 
 ```sh
 npm ci --ignore-scripts
@@ -24,14 +24,22 @@ Keep images beside the article, using simple filenames with a post-specific pref
 
 Local development includes a clearly labeled sample PDF on Experience. Production shows the résumé availability message until a public PDF is approved.
 
+## Start a case study
+
+Run `npm run new-case-study -- "Your project title"` to create an empty Markdown draft in `content/case-studies/drafts/`. Add the project summary, optional public URL, share title and description, and an image with alternative text, its real dimensions, and a responsive `sizes` value. Put the image beside the draft and reference it as `./filename.png`. Run `npm run new-case-study -- --check your-project-title` to validate the fields for review. The draft gives you a starting point for a future case-study page.
+
 ## Verify changes
 
 ```sh
 npx playwright install chromium
-npm run verify
+npm run ship-check
 ```
 
 `npm run test:infra` exercises hook protocols, scope rules, agent definitions, and content checks. `npm run test:browser` builds the site and tests it on phone, tablet, and desktop. Its synthetic blog content uses a separate build directory to keep the normal local build free of test posts. See [runner setup and verification](tooling/infrastructure.md) for the native editor configuration and verification boundary.
+
+`npm run ship-check` reports routes affected by the Git diff and runs `npm run verify` followed by the Lighthouse gate. Use `npm run ship-check -- --base origin/codex/portfolio-phase-one` when reviewing the stacked draft. GitHub Actions uses the PR’s target branch automatically.
+
+The Lighthouse gate requires 95 or higher in Performance, Accessibility, and SEO on every run. It audits Home, Work, Kwento Time, Experience, Blog, and a synthetic article three times each with Lighthouse’s default mobile profile. The loopback audit build exercises release indexing metadata. Normal previews retain `noindex`. See `test-results/lighthouse/` for JSON and HTML reports. Set `CHROME_PATH` to a Chrome executable if the default browser cannot launch.
 
 ## Planning references
 
