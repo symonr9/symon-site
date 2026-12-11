@@ -8,13 +8,13 @@ Create a Next.js portfolio and blog with a curated selection of personal project
 
 ## Current direction
 
-- The build plan was approved on December 10, 2026. Phase 1 established the Next.js skeleton and agent workflow. Phase 2 builds on that draft with the Home → Selected Work → Kwento Time visitor path. Preview the site locally.
+- The build plan was approved on December 10, 2026. Phase 1 established the Next.js skeleton and agent workflow. Phase 2 builds on that draft with the Home → Selected Work → Kwento Time visitor path. Phase 3 adds the résumé download rehearsal and Markdown authoring workflow to the same review branch. Preview the site locally.
 - Plan for the Next.js App Router, React Server Components by default, strict TypeScript, and Tailwind CSS. Motion for React, the exact content model, and a mostly static site are proposals. The eventual host is open.
 - Combine the Studio index styling with the editorial layout. Put a Polaroid-style portrait to the left of the upright “Hi, I’m Symon” greeting and let the introduction wrap alongside it. Support phone, tablet, and desktop layouts. Keep Blog in the navigation and place a writing preview after the flagship project, [Kwento Time](https://kwentotime.netlify.app/), once a post is published. The longer bio, supporting projects, photos, and résumé still need the owner's input.
 - **Hero subtitle:** “I'm a senior software engineer with 7+ years of experience of enjoying building software.”
 - Symon created Kwento Time solo, including research, design, implementation, and product decisions. The case study follows one edit through Alex’s and Sam’s notecards using three labeled illustrations until approved demo captures are available.
 - Experience leads with Symon’s CyberLock role. Dynamic Audit Events appears as a featured highlight within that entry.
-- Symon writes and approves all blog posts in local Markdown. The site will provide a workflow for drafts, local preview, checks, and publication. Revisit Contentful if browser editing becomes useful.
+- Symon writes and approves all blog posts in local Markdown. Drafts and their images are Git-ignored and previewable in development. Moving an approved entry to the published collection makes it appear in Blog and the sitemap. Revisit Contentful if browser editing becomes useful.
 - Codex is the only editing agent in the first rollout. Keep the shared context files for portability. Revisit native Claude Code and other runners later, and evaluate them against the same guardrails before granting write access.
 
 ## Notes and decisions
