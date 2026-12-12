@@ -21,6 +21,12 @@ Plan the blog authoring workflow for the first release. The first article appear
 
 See the [approved build plan](build-proposal.md) for the phased engineering rollout and its verification checks.
 
+Phase 2 focuses on Home → Selected Work → Kwento Time. The case study shows who built the app, why a note belongs with the conversation and its participants, and how an edit appears on a second notecard. Three labeled illustrations stand in for app captures during review.
+
+Phase 3 adds development-only résumé download testing and a local writing workflow to the same review branch as Phase 2. Approved Markdown moves from the private draft collection to the published collection. The public résumé and first authored post are pending Symon’s approval.
+
+Phase 4 adds a local case-study scaffold and one ship check for local and GitHub PR verification. The Lighthouse gate requires 95 in Performance, Accessibility, and SEO on each of three mobile runs per audited route.
+
 | Stage | Work | Ready to move on when |
 | --- | --- | --- |
 | 0. Research and planning | Benchmark portfolios, map the site, outline design and stack choices, and capture the security plan | Recommendations and open questions are recorded in this folder |

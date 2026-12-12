@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { publishedPosts } from "../content/blog.mjs";
+import { PostPreview } from "./ui/blog-post";
 import { KwentoFeature } from "./ui/kwento-feature";
 import { SiteShell } from "./ui/site-shell";
 
@@ -9,6 +11,7 @@ export function generateMetadata(): Metadata {
 }
 
 export default function HomePage() {
+  const [latestPost] = publishedPosts();
   return (
     <SiteShell current="/">
       <section className="hero" aria-labelledby="greeting">
@@ -22,17 +25,24 @@ export default function HomePage() {
           </h1>
           <p>I&apos;m a senior software engineer with 7+ years of experience of enjoying building software.</p>
           <Link className="text-link" href="/work">
-            Explore my work <span aria-hidden="true">↓</span>
+            Explore my work <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
 
       <section className="home-work" aria-labelledby="selected-work">
         <h2 className="section-label" id="selected-work">
-          Selected work
+          Flagship project
         </h2>
         <KwentoFeature headingLevel={3} />
       </section>
+
+      {latestPost && (
+        <section className="home-index" aria-labelledby="latest-post">
+          <h2 className="section-label" id="latest-post">From the blog</h2>
+          <PostPreview post={latestPost} headingLevel={3} />
+        </section>
+      )}
 
       <section className="home-index" aria-labelledby="experience-preview">
         <h2 className="section-label" id="experience-preview">

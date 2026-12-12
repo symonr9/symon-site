@@ -15,6 +15,13 @@
 /test-results/
 /playwright-report/
 /playwright/.cache/
+/.lighthouseci/
+
+# local writing and its images
+/content/drafts/*
+!/content/drafts/CLAUDE.md
+/content/case-studies/drafts/*
+!/content/case-studies/drafts/CLAUDE.md
 
 # next.js
 /.next/

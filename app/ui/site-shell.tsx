@@ -12,11 +12,11 @@ type Section = "/" | (typeof navigation)[number]["href"];
 export function SiteShell({
   children,
   current,
-  workDetail = false,
+  sectionDetail = false,
 }: {
   children: ReactNode;
   current?: Section;
-  workDetail?: boolean;
+  sectionDetail?: boolean;
 }) {
   return (
     <>
@@ -32,7 +32,7 @@ export function SiteShell({
             <ul className="nav-list">
               {navigation.map(({ label, href }) => (
                 <li key={href}>
-                  <Link href={href} aria-current={current === href ? (workDetail ? "location" : "page") : undefined}>
+                  <Link href={href} aria-current={current === href ? (sectionDetail ? "location" : "page") : undefined}>
                     {label}
                   </Link>
                 </li>

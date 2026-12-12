@@ -7,6 +7,7 @@ const pages = [
   { path: "/projects/kwento-time", heading: "Kwento Time", title: "Kwento Time" },
   { path: "/experience", heading: "Experience", title: "Experience" },
   { path: "/blog", heading: "Blog", title: "Blog" },
+  { path: "/blog/sample-post", heading: "Published test fixture", title: "Published test fixture" },
 ];
 
 test("home leads to the live Kwento Time case-study flow", async ({ page }) => {
@@ -20,6 +21,9 @@ test("home leads to the live Kwento Time case-study flow", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Hi, I’m Symon" })).toBeVisible();
   await expect(page.getByText("I'm a senior software engineer with 7+ years of experience of enjoying building software.", { exact: true })).toBeVisible();
   await expect(page.getByText("Portrait placeholder")).toBeVisible();
+  const homeDescription = await page.locator('meta[name="description"]').getAttribute("content");
+  const flagship = page.getByRole("region", { name: "Flagship project" });
+  await expect(flagship.getByRole("link", { name: "Read the Kwento Time case study" })).toHaveAttribute("href", "/projects/kwento-time");
   await page.getByRole("link", { name: "Explore my work" }).click();
   await expect(page).toHaveURL(/\/work$/);
   await expect(page.getByRole("navigation").getByRole("link", { name: "Work" })).toHaveAttribute("aria-current", "page");
@@ -31,28 +35,41 @@ test("home leads to the live Kwento Time case-study flow", async ({ page }) => {
     await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
   }
 
-  await page.getByRole("link", { name: "Explore this project" }).click();
+  await page.getByRole("link", { name: "Read the Kwento Time case study" }).click();
   await expect(page).toHaveURL(/\/projects\/kwento-time$/);
   await expect(page.getByRole("heading", { level: 1, name: "Kwento Time" })).toBeVisible();
+  await expect(page.locator('meta[name="description"]')).not.toHaveAttribute("content", homeDescription ?? "");
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "article");
   await expect(page.getByRole("navigation").getByRole("link", { name: "Work" })).toHaveAttribute("aria-current", "location");
-  await expect(page.getByRole("listitem").filter({ hasText: "Open Sam’s notecard" })).toContainText("Dinner at 7");
+  await expect(page.getByText("Solo creator", { exact: true })).toBeVisible();
+  const storyboard = page.getByRole("region", { name: "One note across two notecards" });
+  await expect(storyboard.getByText("Illustrated screens with fictional names.")).toBeVisible();
+  const steps = storyboard.getByRole("listitem");
+  await expect(steps).toHaveCount(3);
+  const expectedSteps = [
+    { title: "Open Alex’s note", evidence: "Friday dinner thread shows “Dinner at 6.”" },
+    { title: "Save the edit", evidence: "to “Dinner at 7” from Alex’s notecard and save" },
+    { title: "Open Sam’s notecard", evidence: "“Dinner at 7” in the same Friday dinner thread" },
+  ];
+  for (const [index, { title, evidence }] of expectedSteps.entries()) {
+    const step = steps.nth(index);
+    await expect(step.getByRole("heading", { level: 3, name: title })).toBeVisible();
+    await expect(step.locator("figcaption")).toContainText(evidence);
+  }
+  await expect(page.getByRole("heading", { name: "How shared notes work" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Visit Kwento Time" })).toHaveAttribute("href", "https://kwentotime.netlify.app/");
   await page.getByRole("link", { name: "Back to selected work" }).click();
   await expect(page).toHaveURL(/\/work$/);
   expect(browserErrors).toEqual([]);
 });
 
-test("experience, unpublished blog, and missing project have honest navigation states", async ({ page }) => {
+test("experience and missing project have honest navigation states", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Résumé" }).click();
   await expect(page).toHaveURL(/\/experience#resume$/);
   await expect(page.getByRole("heading", { name: "Résumé" })).toBeVisible();
   await expect(page.getByText("The public résumé download is coming soon.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Dynamic Audit Events" })).toBeVisible();
-  await page.getByRole("link", { name: "Blog", exact: true }).click();
-  await expect(page.getByText("No posts yet.")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Blog", exact: true })).toHaveAttribute("aria-current", "page");
-
   const missing = await page.goto("/projects/does-not-exist");
   expect(missing?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
@@ -92,6 +109,15 @@ test("keyboard navigation works without JavaScript", async ({ browser, baseURL }
     await page.getByRole("link", { name: "Explore my work" }).focus();
     await page.keyboard.press("Enter");
     await expect(page.getByRole("heading", { level: 1, name: "Selected work" })).toBeVisible();
+    await page.getByRole("link", { name: "Read the Kwento Time case study" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("heading", { level: 1, name: "Kwento Time" })).toBeVisible();
+    const storyboard = page.getByRole("region", { name: "One note across two notecards" });
+    await expect(storyboard.getByText("Change “Dinner at 6” to “Dinner at 7” from Alex’s notecard and save.")).toBeVisible();
+    await expect(storyboard.getByText("Open Sam’s notecard to find “Dinner at 7” in the same Friday dinner thread.")).toBeVisible();
+    await page.getByRole("link", { name: "Selected work", exact: true }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/work$/);
   } finally {
     await context.close();
   }

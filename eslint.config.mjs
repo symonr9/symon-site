@@ -13,6 +13,7 @@ export default defineConfig([
     "next-env.d.ts",
     "test-results/**",
     "playwright-report/**",
+    ".lighthouseci/**",
   ]),
   js.configs.recommended,
   tseslint.configs.recommended,
